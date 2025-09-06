@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Project</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    /* Carousel Styles */
+    .carousel {
+      position: relative;
+      max-width: 400px;
+      margin: 20px auto;
+    }
+    .slide {
+      display: none;
+      height: 200px;
+      width: 100%;
+      border-radius: 10px;
+    }
+    .controls {
+      margin-top: 10px;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+
+    /* Joke Section */
+    #joke {
+      margin: 20px 0;
+      font-size: 18px;
+      font-style: italic;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 600px) {
+      body {
+        font-size: 14px;
+        padding: 10px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      button {
+        font-size: 12px;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 1024px) {
+      body {
+        font-size: 16px;
+        padding: 15px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+
+    @media (min-width: 1025px) {
+      body {
+        font-size: 18px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Mini Practice Project</h1>
+
+  <!-- Image Carousel -->
+  <section>
+    <h2>Image Carousel</h2>
+    <div class="carousel">
+      <img src="task_img2.jpg" class="slide" />
+      <img src="task_img3.jpg" class="slide" />
+      <img src="task_img1.jpg" class="slide" />
+      <img src="task_img4.jpg" class="slide" />
+      <img src="task_img5.jpg" class="slide" />
+      <img src="task_img6.jpg" class="slide" />
+    </div>
+    <div class="controls">
+      <button onclick="prevSlide()">Previous</button>
+      <button onclick="nextSlide()">Next</button>
+    </div>
+  </section>
+
+  <!-- Joke API -->
+  <section>
+    <h2>Random Joke</h2>
+    <div id="joke">Click the button to load a joke!</div>
+    <button id="getJokeBtn">Get Joke</button>
+  </section>
+
+  <script>
+    // Carousel JavaScript
+    let index = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(n) {
+      slides.forEach((slide, i) => {
+        slide.style.display = (i === n) ? "block" : "none";
+      });
+    }
+
+    function nextSlide() {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }
+
+    function prevSlide() {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    }
+
+    showSlide(index);
+
+    // Joke API JavaScript
+    async function getJoke() {
+      const res = await fetch("https://official-joke-api.appspot.com/random_joke");
+      const data = await res.json();
+      document.getElementById("joke").innerHTML = `${data.setup} - ${data.punchline}`;
+    }
+
+    document.getElementById("getJokeBtn").addEventListener("click", getJoke);
+  </script>
+</body>
+</html>
